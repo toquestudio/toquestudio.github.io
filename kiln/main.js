@@ -1,55 +1,86 @@
-document.documentElement.classList.add('js');
-
-// header takes the ink of the chapter under it
-const bar = document.getElementById('bar');
-const chapters = [...document.querySelectorAll('.chapter')];
-function inkUnderBar() {
-  const y = bar.offsetHeight / 2;
-  const ch = chapters.find(c => { const r = c.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
-  if (ch) bar.dataset.ink = ch.dataset.ink || 'dark';
-}
-addEventListener('scroll', inkUnderBar, { passive: true });
-inkUnderBar();
-
-// the glaze picker recolours its chapter and the bowl
-const GLAZES = {
-  azulejo: { ink: 'dark', note: 'Azulejo. The cobalt blue of the tiled chapel walls up the hill, pooling darker where the glaze runs thick. Glossy, food safe.', finish: 'Glossy', temp: '1240 °C', clay: 'Stoneware' },
-  verde: { ink: 'dark', note: 'Vinho Verde. A bright, glassy green, the colour of the young wine stacked on the quay below Miragaia. Glossy, food safe, best on porcelain.', finish: 'Glossy', temp: '1240 °C', clay: 'Porcelain' },
-  granito: { ink: 'light', note: 'Granito. Speckled grey like the granite steps of the old town. Dry and stony to the touch, made for the outside of pieces.', finish: 'Dry matte', temp: '1220 °C', clay: 'Red stoneware' },
-  porto: { ink: 'light', note: 'Porto. A deep tawny red that turns almost black at the rim, like a glass of Port held to the light. Satin, food safe.', finish: 'Satin', temp: '1240 °C', clay: 'Stoneware' },
+const notas = {
+  telha: ['Telha', 'Vermelho de ferro, brilhante. Escurece onde o esmalte escorre.'],
+  azulejo: ['Azulejo', 'Azul de cobalto, brilhante. Fica mais fundo nas marcas do torno.'],
+  mata: ['Mata', 'Verde de cobre, brilhante. Clareia perto da borda.'],
+  cinza: ['Cinza', 'Feito com cinza de lenha. Claro, quente e nunca igual ao anterior.']
 };
-const glazes = document.getElementById('glazes');
-const radios = [...glazes.querySelectorAll('[role="radio"]')];
-function pick(g, focus) {
-  const d = GLAZES[g];
-  glazes.dataset.glaze = g;
-  glazes.dataset.ink = d.ink;
-  radios.forEach(b => { const on = b.dataset.g === g; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
-  glazes.querySelector('.glaze-note').textContent = d.note;
-  for (const k of ['finish', 'temp', 'clay']) glazes.querySelector(`[data-k="${k}"]`).textContent = d[k];
-  inkUnderBar();
+const secao = document.getElementById('esmaltes');
+const foto = secao.querySelector('.foto');
+const botoes = [...secao.querySelectorAll('[data-cor]')];
+const campoCor = document.getElementById('cor');
+const etiqueta = document.getElementById('etiqueta');
+let pedido = 0;
+
+// Cada esmalte é uma camada transparente sobre a mesma foto. Só baixa quando alguém se interessa por ele.
+const camadas = {};
+function camada(cor) {
+  if (!camadas[cor]) {
+    const img = new Image();
+    img.alt = '';
+    img.sizes = 'max(100vw, 167svh)';
+    img.srcset = '../media/kiln/' + cor + '.webp 1672w, ../media/kiln/' + cor + '-grande.webp 2508w';
+    camadas[cor] = img;
+  }
+  return camadas[cor];
 }
-radios.forEach((b, i) => {
-  b.addEventListener('click', () => pick(b.dataset.g));
-  b.addEventListener('keydown', e => {
-    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-    if (step) { e.preventDefault(); pick(radios[(i + step + radios.length) % radios.length].dataset.g, true); }
-  });
+async function escolher(cor) {
+  const vez = ++pedido;
+  botoes.forEach(botao => botao.setAttribute('aria-pressed', String(botao.dataset.cor === cor)));
+  secao.querySelector('.nota strong').textContent = notas[cor][0];
+  secao.querySelector('.nota span').textContent = notas[cor][1];
+  campoCor.value = cor;
+  etiqueta.hidden = true;
+  const img = camada(cor);
+  try { await img.decode(); } catch { return; }
+  if (vez !== pedido || foto.querySelector('img:last-of-type') === img) return;
+  foto.querySelectorAll('.entra').forEach(anterior => anterior.classList.remove('entra'));
+  foto.append(img);
+  img.classList.add('entra');
+  const detalhe = document.querySelector('.esmalte');
+  detalhe.sizes = img.sizes;
+  detalhe.srcset = img.srcset;
+  detalhe.hidden = false;
+}
+foto.addEventListener('animationend', event => {
+  // A camada nova já cobriu tudo: as de baixo podem sair, menos a foto.
+  if (!event.target.classList.contains('entra')) return;
+  event.target.classList.remove('entra');
+  while (foto.children.length > 2) foto.children[1].remove();
 });
-pick('verde');
-window.pickGlaze = pick; // used by the showreel recorder
-
-// entrances: heading, then text, then picture, once per section
-const parts = 'h2, .intro-2 p, .glaze-pick, .glaze-note, .glaze-facts, .bowl-wrap, .stages, .price-foot, .faq-list details, .book, .book-notes, .cell, .tile, .caption, .foot-cols, .foot-last';
-document.querySelectorAll('section, footer').forEach(sec => {
-  sec.querySelectorAll(parts).forEach((el, i) => { el.classList.add('reveal'); el.style.setProperty('--d', Math.min(i, 8) * 70 + 'ms'); });
+botoes.forEach(botao => {
+  botao.addEventListener('click', () => escolher(botao.dataset.cor));
+  botao.addEventListener('pointerenter', () => camada(botao.dataset.cor));
 });
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-// Concept site only. Never submit the visitor's data to a fictional studio.
-document.getElementById('book').addEventListener('submit', e => {
-  e.preventDefault();
-  document.getElementById('booking-status').textContent = 'Demo complete. No reservation was made or email sent.';
-  e.target.reset();
+// Aulas de terça a sábado. O barro seca por dois dias, e o forno acende às quintas.
+const dia = document.getElementById('dia');
+const formato = opcoes => data => new Intl.DateTimeFormat('pt-BR', opcoes).format(data);
+const longo = formato({ weekday: 'long', day: 'numeric', month: 'long' });
+const curto = formato({ weekday: 'short', day: 'numeric', month: 'short' });
+const somar = (data, n) => new Date(data.getFullYear(), data.getMonth(), data.getDate() + n);
+for (let data = somar(new Date(), 1); dia.length < 8; data = somar(data, 1)) {
+  const feriado = ['25/12', '1/1'].includes(data.getDate() + '/' + (data.getMonth() + 1));
+  if (data.getDay() < 2 || feriado) continue;
+  const opcao = new Option(curto(data).replaceAll('.', ''));
+  opcao.dataset.data = data.getTime();
+  dia.add(opcao);
+}
+function retirada(aula) {
+  const seca = somar(aula, 2);
+  const primeira = somar(seca, (4 - seca.getDay() + 7) % 7);
+  return somar(primeira, 9); // segunda queima na quinta seguinte, retirada no sábado
+}
+const form = document.getElementById('reserva');
+form.addEventListener('change', event => {
+  etiqueta.hidden = true;
+  if (event.target === campoCor) escolher(campoCor.value);
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const aula = new Date(+dia.selectedOptions[0].dataset.data);
+  etiqueta.dataset.esmalte = campoCor.value;
+  etiqueta.querySelector('strong').textContent = longo(retirada(aula));
+  etiqueta.querySelector('.resumo').textContent = 'Aula em ' + longo(aula) + ', às ' + document.getElementById('hora').value + '. Esmalte ' + notas[campoCor.value][0] + '.';
+  etiqueta.hidden = false;
+  etiqueta.scrollIntoView({ block: 'nearest' });
 });

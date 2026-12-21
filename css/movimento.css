@@ -59,8 +59,8 @@
   .playing .ticket { transform: translate(0,0) rotate(6deg); transition-timing-function: cubic-bezier(.18,.81,.25,1.13); }
   .phone { transition: translate .75s var(--ease); }
   .playing .phone { translate: 0 -4%; }
-  .kiln video { transition: opacity .44s ease; }
-  .playing .kiln video { opacity: 1; }
+  .glaze { transition: clip-path .95s var(--ease); }
+  .playing .glaze { clip-path: circle(120% at 66% 30%); }
   .services summary { transition: color .24s ease, padding-left .36s var(--ease); }
   .services summary:hover { color: var(--hot); padding-left: 8px; }
   details[open] .scope, details[open] ol { animation: open .35s var(--ease); }

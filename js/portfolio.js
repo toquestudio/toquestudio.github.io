@@ -97,11 +97,6 @@ filters.addEventListener('click', event => {
 const modal = document.getElementById('preview');
 const body = modal.querySelector('.preview-body');
 const groups = {
-  kiln: {
-    title: 'Kiln 22',
-    text: 'Landing page para um ateliê de cerâmica no Porto. Experimente trocar a cor do esmalte.',
-    clips: [['kiln', 'Animação do seletor de esmaltes']]
-  },
   rega: {
     title: 'Rega',
     text: 'Estudo de interface para lembrar de regar as plantas.',
@@ -121,7 +116,6 @@ document.querySelectorAll('[data-preview]').forEach(button => {
     modal.querySelector('h2').textContent = title;
     modal.querySelector('p').textContent = text;
     modal.querySelector('a[href^="casos"]').hidden = key !== 'rega';
-    modal.querySelector('a[href^="kiln"]').hidden = key !== 'kiln';
     for (const [id, name] of clips) {
       const figure = document.createElement('figure');
       const video = document.createElement('video');

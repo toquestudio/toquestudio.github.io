@@ -82,7 +82,7 @@ h2:hover .spark { rotate: 90deg; }
   position: relative; display: grid; container-type: inline-size; place-items: center; isolation: isolate;
   border-radius: clamp(9px, .95vw, 18px); overflow: hidden; aspect-ratio: 1.56; background: #232324;
 }
-.cover > img, .kiln video { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; }
+.cover > img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; }
 .cover .backdrop { z-index: -1; }
 .cover .still { object-fit: fill; }
 .other-house { clip-path: inset(0 100% 0 0); }
@@ -102,8 +102,8 @@ h2:hover .spark { rotate: 90deg; }
 .rega-logo svg { width: .8em; }
 .phone { position: absolute; width: 32%; aspect-ratio: 224/380; top: 17%; right: 11%; border-radius: 13% 13% 0 0 / 7.7% 7.7% 0 0; overflow: hidden; box-shadow: 0 10px 40px #08140766; }
 .phone video { position: absolute; width: 342.86%; max-width: none; left: -198.21%; top: -13.68%; }
-.kiln-logo { font: 900 13cqw Chivo,sans-serif; letter-spacing: -.06em; }
-.kiln video { opacity: 0; }
+.kiln-logo { position: relative; z-index: 1; font: 900 13cqw Chivo,sans-serif; letter-spacing: -.06em; }
+.glaze { clip-path: circle(0 at 66% 30%); }
 .fio { grid-template-columns: repeat(3, minmax(0,1fr)); }
 .fio video { width: 100%; height: 100%; object-fit: cover; min-width: 0; }
 .caption { display: flex; align-items: center; justify-content: space-between; margin-top: 19px; font-size: clamp(23px, 2vw, 38px); letter-spacing: -.026em; line-height: 1.2; }
