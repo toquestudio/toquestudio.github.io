@@ -58,7 +58,9 @@
   .ticket { transition: transform .54s var(--ease); }
   .playing .ticket { transform: translate(0,0) rotate(6deg); transition-timing-function: cubic-bezier(.18,.81,.25,1.13); }
   .phone { transition: translate .75s var(--ease); }
-  .playing .phone { translate: 0 -4%; }
+  .playing .phone { translate: 0 -7%; }
+  .phone .regado { transition: opacity .45s .25s ease; }
+  .playing .regado { opacity: 1; }
   .glaze { transition: clip-path .95s var(--ease); }
   .playing .glaze { clip-path: circle(120% at 66% 30%); }
   .services summary { transition: color .24s ease, padding-left .36s var(--ease); }

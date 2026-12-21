@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rega · Toque Studio</title>
+  <meta name="description" content="Protótipo navegável de um app Android que mostra quais plantas precisam de água hoje.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/projeto.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../js/site.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+<aside class="studio" aria-label="Demonstração do Toque Studio">
+  <a href="../index.html#portas">← Portfólio</a>
+  <span>Projeto autoral · Marca fictícia</span>
+  <a data-wa="app" data-modelo="Rega" href="mailto:toquestudio.contato@gmail.com?subject=Rega">Quero um app assim ↗</a>
+</aside>
+<main>
+  <section class="abertura">
+    <img class="folhas" src="../media/rega/folhas.webp" srcset="../media/rega/folhas.webp 1672w, ../media/rega/folhas-grande.webp 2508w" sizes="max(100vw, 167svh)" alt="" fetchpriority="high">
+    <div class="texto">
+      <p class="logo"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M29 54C5 56 1 39 2 24c16 0 28 9 27 30ZM31 41C29 17 39 5 58 5c1 23-10 34-27 36Z"/></svg>Rega</p>
+      <h1>Hoje é dia de regar quem?</h1>
+      <p>O Rega responde assim que abre. Use o app aqui mesmo: toque na gota para regar ou abra uma planta para ver os cuidados.</p>
+    </div>
+    <div class="aparelho" data-tela="hoje" role="region" aria-label="App Rega, protótipo navegável"></div>
+    <noscript>Ative o JavaScript para usar o protótipo.</noscript>
+  </section>
+  <section class="telas" aria-labelledby="t-telas">
+    <div class="texto">
+      <h2 id="t-telas">Regou em uma tela, atualizou em todas.</h2>
+      <p>A ficha da planta e a agenda acompanham o que você faz lá em cima. Regue a jiboia por aqui e confira.</p>
+      <p class="tecnica">A interface segue o Material 3. Este protótipo roda no navegador; o app nativo é escrito em Kotlin com Jetpack Compose.</p>
+      <a href="../casos/android.html">Minha experiência com Android →</a>
+    </div>
+    <div class="par">
+      <div class="aparelho" data-tela="ficha" role="region" aria-label="Ficha da planta"></div>
+      <div class="aparelho" data-tela="agenda" role="region" aria-label="Agenda de cuidados"></div>
+    </div>
+  </section>
+</main>
+<footer class="studio">
+  <a href="../index.html#portas">← Toque Studio</a>
+  <span>Projeto autoral · Marca fictícia · <a href="../creditos.html">Créditos das fotos</a></span>
+  <a href="../kiln/index.html">Próximo <b>·</b> Kiln 22 →</a>
+</footer>
+</body>
+</html>

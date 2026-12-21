@@ -97,11 +97,6 @@ filters.addEventListener('click', event => {
 const modal = document.getElementById('preview');
 const body = modal.querySelector('.preview-body');
 const groups = {
-  rega: {
-    title: 'Rega',
-    text: 'Estudo de interface para lembrar de regar as plantas.',
-    clips: [['rega', 'Tela inicial do app Rega']]
-  },
   fio: {
     title: 'Fio Barbearia',
     text: 'Reel de 20 segundos para uma barbearia. Roteiro, animação, edição e efeitos sonoros.',
@@ -115,7 +110,6 @@ document.querySelectorAll('[data-preview]').forEach(button => {
     const {title, text, clips, full} = groups[key];
     modal.querySelector('h2').textContent = title;
     modal.querySelector('p').textContent = text;
-    modal.querySelector('a[href^="casos"]').hidden = key !== 'rega';
     for (const [id, name] of clips) {
       const figure = document.createElement('figure');
       const video = document.createElement('video');
