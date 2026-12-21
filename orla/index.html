@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orla Arquitetura · Toque Studio</title>
+  <meta name="description" content="Três residências brasileiras entre a mata, a praia e o cerrado.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/projeto.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../js/site.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+<aside class="studio" aria-label="Demonstração do Toque Studio">
+  <a href="../index.html#portas">← Portfólio</a>
+  <span>Projeto autoral · Marca fictícia</span>
+  <a data-wa="site" data-modelo="Orla Arquitetura" href="mailto:toquestudio.contato@gmail.com?subject=Orla%20Arquitetura">Quero um site assim ↗</a>
+</aside>
+<main>
+  <section id="galeria" aria-label="Galeria de residências">
+    <div class="pictures">
+      <img src="../media/projetos/orla.webp" alt="Fachada de madeira e concreto entre árvores tropicais" fetchpriority="high">
+      <img src="../media/projetos/mar.webp" alt="Sala de estar aberta para o mar" aria-hidden="true">
+      <img src="../media/projetos/terra.webp" alt="Pátio ensolarado entre paredes de terra vermelha" aria-hidden="true">
+    </div>
+    <header>
+      <a href="#galeria" class="wordmark">Orla<small>Arquitetura</small></a>
+      <nav><a href="#casa">A casa</a><a href="#obras">Projetos</a></nav>
+    </header>
+    <div class="caption" aria-live="polite" aria-atomic="true">
+      <span class="counter">01 / 03</span>
+      <h1>Casa da Mata</h1>
+      <p>Paraty, RJ &nbsp; · &nbsp; 340 m²</p>
+    </div>
+    <div class="controls">
+      <button aria-label="Casa anterior">←</button>
+      <button aria-label="Próxima casa">→</button>
+      <a href="#casa">Conhecer a casa ↓</a>
+    </div>
+  </section>
+  <section id="casa" class="paper">
+    <p class="label">Memorial do projeto</p>
+    <div>
+      <h2>Uma casa que respira com a mata.</h2>
+      <p class="story">Os painéis de madeira filtram o sol da tarde e deixam o ar passar pelos quartos. No térreo, as portas de vidro se recolhem para que sala, varanda e piscina virem um único espaço.</p>
+    </div>
+  </section>
+  <section id="obras" class="paper">
+    <h2 class="label">Projetos residenciais</h2>
+    <div class="works">
+      <a href="#galeria" aria-current="true"><img loading="lazy" src="../media/projetos/orla.webp" alt="">Casa da Mata <small>Paraty, RJ</small></a>
+      <a href="#galeria"><img loading="lazy" src="../media/projetos/mar.webp" alt="">Casa Maré <small>Garopaba, SC</small></a>
+      <a href="#galeria"><img loading="lazy" src="../media/projetos/terra.webp" alt="">Casa de Terra <small>Goiás, GO</small></a>
+    </div>
+  </section>
+  <section class="brief paper">
+    <p class="label">Primeira conversa</p>
+    <div>
+      <h2>Como você quer morar?</h2>
+      <p>Prepare um resumo para sua primeira conversa com um arquiteto.</p>
+      <form id="brief">
+        <label>O que você pretende fazer?
+          <select id="tipo"><option>Construir uma casa</option><option>Reformar uma casa</option><option>Renovar os interiores</option></select>
+        </label>
+        <label>Área aproximada
+          <select id="area"><option>Até 100 m²</option><option>De 100 a 200 m²</option><option>De 200 a 350 m²</option><option>Acima de 350 m²</option><option>A definir</option></select>
+        </label>
+        <label>Qual casa serve de inspiração?
+          <select id="referencia"><option>Casa da Mata</option><option>Casa Maré</option><option>Casa de Terra</option></select>
+        </label>
+        <button>Montar resumo ↗</button>
+      </form>
+      <div id="resumo" hidden>
+        <p aria-live="polite"></p>
+        <button type="button">Copiar resumo</button>
+        <span role="status"></span>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="studio">
+  <a href="../index.html#portas">← Toque Studio</a>
+  <span>Projeto autoral · Marca fictícia</span>
+  <a href="../sonora/index.html">Próximo <b>·</b> Sonora →</a>
+</footer>
+</body>
+</html>

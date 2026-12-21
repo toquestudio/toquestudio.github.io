@@ -6,9 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kiln 22 — Pottery studio in Miragaia, Porto</title>
 <meta name="description" content="Six wheels and one kiln at door 22, Rua de Miragaia, Porto. Wheel tasters, four-week courses and open studio, with a firing every Thursday.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/fontes.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -25,6 +24,7 @@
 </header>
 
 <main id="top">
+  <a class="portfolio" href="../index.html#portas">← Toque Studio · Concept project</a>
 
   <!-- HERO: paper above, raw clay below, headline across the seam -->
   <section class="hero chapter" data-ink="dark" aria-labelledby="h1">
@@ -164,14 +164,14 @@
       </div>
     </div>
     <h2 id="h-visit" class="head-m">Book a seat at door 22</h2>
-    <form class="book" id="book" action="mailto:hello@kiln22.pt" method="get">
+    <form class="book" id="book" action="#visit" method="dialog">
       <label class="cell-in"><span class="sr">Your name</span><input name="name" placeholder="Your name" autocomplete="name" required></label>
       <label class="cell-in"><span class="sr">Your email</span><input name="email" type="email" placeholder="Your email" autocomplete="email" required></label>
       <button class="cell-go" type="submit">Book a taster</button>
     </form>
     <div class="book-notes">
       <p>Rua de Miragaia 22, Porto. Tuesday to Saturday, 10 am to 8 pm.</p>
-      <p>We reply within a day with the next free seats.</p>
+      <p><span role="status" id="booking-status">This is a demo. No booking or email will be sent.</span></p>
     </div>
   </section>
 
@@ -183,9 +183,9 @@
   </div>
   <div class="foot-cols">
     <nav aria-label="Footer"><a href="#glazes">Glazes</a><a href="#week">The week</a><a href="#classes">Classes</a><a href="#faq">FAQ</a></nav>
-    <nav aria-label="Social"><a href="#top">Instagram</a><a href="#top">Newsletter</a></nav>
+    <nav aria-label="Portfolio"><a href="../index.html#portas">← Toque Studio</a><a href="../creditos.html">Credits</a></nav>
     <address>Rua de Miragaia 22<br>4050 Porto, Portugal</address>
-    <address><a href="mailto:hello@kiln22.pt">hello@kiln22.pt</a><br>Tue–Sat, 10–20</address>
+    <address>Kiln 22 · Concept studio<br>Tue–Sat, 10–20</address>
   </div>
   <div class="foot-last">
     <p>© 2026 Kiln 22 · A concept project by Toque Studio. Photographs: Renata Martins (CC BY-SA 2.0), Béria Lima de Rodríguez (CC BY-SA 3.0), Krzysztof Golik (CC BY-SA 4.0), António Amen (CC BY-SA 3.0), Snehrashmi (CC BY-SA 4.0), MikeVdP (CC BY-SA 4.0), Sergei Gussev (CC BY 2.0); video still and loop: "Pottery on porters wheel" (CC BY-SA 4.0); all via Wikimedia Commons.</p>

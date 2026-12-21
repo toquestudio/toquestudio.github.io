@@ -1,0 +1,82 @@
+:root { --red: #ff501f; --display: italic 900 1em/.96 'Barlow Condensed', Impact, sans-serif; }
+body { background: #101010; color: #faf9f6; }
+.race {
+  display: flex; flex-direction: column; justify-content: space-between; padding: 24px 5vw 6vw;
+  min-height: clamp(600px, 88svh, 980px);
+  background: linear-gradient(105deg, #0009, transparent 85%), linear-gradient(#0007, transparent 32%, #0004), url('../media/projetos/pista.webp') center/cover;
+}
+nav, .logo, .cta, .meta, .strip > div, .options button { display: flex; align-items: center; }
+nav { justify-content: space-between; font-size: 16px; }
+nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.logo { font: var(--display); font-size: 40px; gap: 8px; letter-spacing: -.04em; }
+.logo small { font-size: 15px; width: 2em; letter-spacing: 0; }
+.meta, .cta, .example { font-size: 14px; font-weight: 680; letter-spacing: .07em; text-transform: uppercase; }
+.meta { gap: 12px; }
+.meta i { background: var(--red); width: 29px; height: 3px; transform: skew(-30deg); }
+h1, h2, .options strong, .strip { font: var(--display); letter-spacing: -.012em; text-transform: uppercase; }
+h1 { font-size: min(14vw, 23svh, 240px); margin: 18px 0 36px -.025em; }
+h1 span { color: var(--red); }
+.cta { width: fit-content; background: var(--red); color: #0c0c0c; gap: 50px; padding: 12px 22px; transition: transform .24s; }
+.cta span, .options b { font: 400 26px/1.25 Arial,sans-serif; }
+.cta:hover { transform: skew(-7deg); }
+.strip > div { gap: 4vw; width: max-content; }
+.strip { overflow: hidden; white-space: nowrap; padding: 1.3vw 2vw; background: var(--red); color: black; font-size: 3.25vw; }
+#clube { display: grid; grid-template-columns: 1fr 1fr; align-items: center; background: black; }
+#clube img { height: 100%; aspect-ratio: 1.32; object-position: left 45%; }
+#clube div { padding: 9vw 6vw 9vw 3vw; }
+h2 { font-size: 8vw; }
+#clube p { margin-top: 26px; color: #ccc; max-width: 42ch; font-size: clamp(17px,1.6vw,28px); }
+#treinos { padding: 8vw 6vw; }
+#treinos h2 { margin: 20px 0 5vw; }
+.options { border-top: 1px solid #555; }
+.options button {
+  display: grid; grid-template-columns: 1fr 1.35fr 1fr auto; text-align: left; width: 100%;
+  gap: 20px; padding: 38px 0; border-bottom: 1px solid #555; font-size: clamp(20px,2vw,38px);
+  transition: background .25s, padding .25s;
+}
+.options small { display: block; font-size: .7em; opacity: .78; }
+.options strong { color: var(--red); font-size: 5.8vw; }
+.options button:hover { background: #252525; padding-inline: 2vw; }
+.note { margin-top: 22px; font-size: 15px; color: #bbb; }
+dialog { background: #121212; color: white; border: 1px solid #555; padding: 22px; width: min(440px,95%); }
+dialog::backdrop { background: #000b; }
+.ticket { padding: 28px 20px; background: var(--red); color: black; }
+.ticket i, .close { background: #121212; }
+.close { float: right; color: white; font-size: 28px; line-height: 42px; width: 42px; }
+.ticket h2 { font-size: clamp(80px, 14vw, 120px); margin: 28px 0 16px; }
+.runner { display: block; overflow-wrap: anywhere; font-size: 28px; margin-top: 14px; }
+.example { border-top: 1px dashed; padding-top: 15px; font-size: 12px; }
+#build, .edit { margin-top: 20px; }
+input { padding: 10px 14px; display: block; width: 100%; margin: 10px 0 16px; color: #191919; }
+.edit { text-decoration: underline; }
+@media(max-width:700px) {
+  .race { min-height: 78svh; padding: 22px 5vw 45px; background-position: 55% center; }
+  nav { font-size: 14px; }
+  .logo { font-size: 32px; }
+  .meta { font-size: 12px; }
+  h1 { font-size: 21vw; }
+  .strip { font-size: 6vw; padding: 15px; }
+  #clube { grid-template-columns: 1fr; }
+  #clube img { height: 72vw; }
+  #clube div, #treinos { padding: 54px 5vw; }
+  h2 { font-size: 15vw; }
+  .options button { grid-template-columns: 1fr 1fr auto; gap: 18px 8px; padding: 25px 0; font-size: 17px; }
+  .options strong { font-size: 12vw; grid-column: span 2; }
+  .options b { grid-column: 3; grid-row: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .race h1 { animation: largada .76s cubic-bezier(.16,.72,.2,1); }
+  @keyframes largada { from { translate: -3vw 0; opacity: .4; } }
+  .options b { transition: translate .26s ease, color .26s ease; }
+  .options button:is(:hover,:focus-visible) b { color: var(--red); translate: 3px -3px; }
+  dialog[open] { animation: passe .4s cubic-bezier(.2,.78,.26,1.1); }
+  @keyframes passe { from { opacity: .3; translate: 0 26px; rotate: -1.5deg; } }
+  .runner:not(:empty) { animation: imprimir .48s ease-out; }
+  @keyframes imprimir { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @supports (animation-timeline: view()) {
+    .strip { view-timeline-name: --faixa; }
+    .strip > div { animation: corrida linear both; animation-timeline: --faixa; }
+    @keyframes corrida { to { translate: -22vw 0; } }
+  }
+}

@@ -71,12 +71,12 @@ a { color: inherit; }
   background: var(--clay);
 }
 .hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 50svh; background: var(--paper); }
+.portfolio { position: absolute; left: var(--m); top: 86px; z-index: 2; font-size: 14px; text-underline-offset: .25em; }
 .hero-title { position: absolute; left: 0; right: 0; top: 50svh; transform: translateY(-38%); text-align: center; }
-.hero-title h1 { position: relative; color: transparent; }
-/* two inks, one headline: the seam cuts the type at 38% of its height */
-.hero-title h1::before, .hero-title h1::after { content: "Six wheels\A one kiln"; white-space: pre; position: absolute; inset: 0; }
-.hero-title h1::before { color: var(--port); clip-path: inset(0 0 62% 0); }
-.hero-title h1::after { color: var(--clay-deep); clip-path: inset(38% 0 0 0); }
+.hero-title h1 {
+  background: linear-gradient(var(--port) 38%, var(--clay-deep) 38%);
+  background-clip: text; color: transparent;
+}
 .hero-sub { position: absolute; left: 0; right: 0; bottom: 56px; margin: 0 auto; width: min(46ch, calc(100% - 2 * var(--m))); text-align: center; font-size: var(--step-lead); line-height: 1.3; }
 
 /* SHOWCASE: one picture cut across 24 tiles */
@@ -229,6 +229,7 @@ a { color: inherit; }
 /* PHONE */
 @media (max-width: 760px) {
   .bar nav { display: none; }
+  .bar { gap: 10px; }
   .hero { min-height: 72svh; }
   .hero::before { height: 34svh; }
   .hero-title { top: 34svh; }
@@ -240,7 +241,9 @@ a { color: inherit; }
   .t-head { min-height: 0; }
   .head-s { font-size: 6vw; }
   .t-note p { font-size: 15px; }
-  .glazes { grid-template-columns: 1fr; }
+  .glazes { grid-template-columns: minmax(0,1fr); }
+  .glaze-facts { gap: 3vw; flex-wrap: wrap; justify-content: space-between; }
+  .glaze-facts dd { font-size: min(4.4vw, 20px); }
   .glaze-text, .bowl-wrap { grid-column: 1; }
   .bowl-wrap { margin-top: 40px; }
   .intro-2, .price-foot, .faq { grid-template-columns: 1fr; }
@@ -276,6 +279,6 @@ a { color: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .js .reveal { opacity: 1; transform: none; }
 }

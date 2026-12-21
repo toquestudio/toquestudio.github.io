@@ -1,0 +1,98 @@
+/* A leitura e a navegação ficam disponíveis desde o primeiro quadro. */
+@media (prefers-reduced-motion: no-preference) {
+  .top .brand img { animation: turn .98s var(--ease); }
+  .slides { animation: framing 1.45s var(--ease); }
+  .slides img:first-child.active ~ .reflection {
+    display: block; pointer-events: none; mix-blend-mode: screen;
+  }
+  .reflection rect { animation: glint .92s .64s cubic-bezier(.32,.05,.32,1) both; }
+  @keyframes glint { to { transform: translateX(310px); } }
+  .intro h1 { animation: settle .76s var(--ease); }
+  .intro em { animation: typeset .86s var(--ease); }
+  .intro em span { display: inline-block; animation: mark .86s .12s var(--ease) backwards; }
+  .slider { animation: settle .86s var(--ease); }
+  .index i { transform-origin: left; animation: rule .9s var(--ease); }
+  @keyframes turn { from { rotate: -125deg; } }
+  @keyframes framing { from { transform: scale(1.085); } }
+  @keyframes settle { from { translate: 0 15px; opacity: .56; } }
+  @keyframes typeset { from { translate: .22em 0; } }
+  @keyframes mark {
+    0% { transform: translate(-.32em, -.4em) scale(.2); }
+    55% { transform: translate(0, .015em) scale(1.16,.85); }
+    80% { transform: translate(0, -.04em); }
+  }
+  @keyframes rule { from { scale: 0 1; } }
+
+  .btn svg, .inline svg, .demo svg, .current svg, .caption svg, .current img, .arrows svg {
+    transition: translate .42s var(--ease), scale .48s var(--ease), color .3s;
+  }
+  .btn:hover svg:last-child, .inline:hover svg, .demo:hover svg, .current a:hover svg { translate: 2px -2px; }
+  .intro .btn:hover .arrow { translate: 0 4px; }
+  .current a:hover img { scale: 1.06; }
+  .arrows button:first-child:hover svg { translate: -3px 0; }
+  .arrows button:last-child:hover svg { translate: 3px 0; }
+  .nav a { position: relative; }
+  .nav a::after {
+    content: ''; position: absolute; inset: auto 0 -5px; height: 1px; background: var(--hot);
+    scale: 0 1; transform-origin: right; transition: scale .32s var(--ease);
+  }
+  .nav a:hover::after { transform-origin: left; scale: 1; }
+  .nav.open, dialog[open] { animation: open .34s var(--ease); }
+  dialog[open]::backdrop { animation: shade .26s ease-out; }
+  dialog[open] figure { animation: open .44s var(--ease) backwards; }
+  dialog[open] figure:nth-child(2) { animation-delay: 55ms; }
+  dialog[open] figure:nth-child(3) { animation-delay: 110ms; }
+  @keyframes open { from { opacity: 0; transform: translateY(14px) scale(.985); } }
+  @keyframes shade { from { opacity: 0; } }
+
+  .project-link:is(:hover,:focus-visible) .caption svg { color: var(--hot); translate: 3px -3px; }
+  .other-house { transition: clip-path .85s var(--ease); }
+  .playing .other-house { clip-path: inset(0 0 0 0); }
+  .playing .equalizer i { animation: sound .66s var(--delay) ease-in-out 4 alternate; }
+  @keyframes sound {
+    0% { transform: scaleY(.03); }
+    42% { transform: scaleY(var(--peak)); }
+    68% { transform: scaleY(.11); }
+    100% { transform: scaleY(calc(var(--peak) * .76)); }
+  }
+  .ticket { transition: transform .54s var(--ease); }
+  .playing .ticket { transform: translate(0,0) rotate(6deg); transition-timing-function: cubic-bezier(.18,.81,.25,1.13); }
+  .phone { transition: translate .75s var(--ease); }
+  .playing .phone { translate: 0 -4%; }
+  .kiln video { transition: opacity .44s ease; }
+  .playing .kiln video { opacity: 1; }
+  .services summary { transition: color .24s ease, padding-left .36s var(--ease); }
+  .services summary:hover { color: var(--hot); padding-left: 8px; }
+  details[open] .scope, details[open] ol { animation: open .35s var(--ease); }
+  summary::after { transition: rotate .36s var(--ease); }
+  details[open] summary::after { content: '+'; rotate: 45deg; }
+  @supports (interpolate-size: allow-keywords) {
+    details { interpolate-size: allow-keywords; }
+    details::details-content {
+      overflow: clip; block-size: 0;
+      transition: block-size .38s var(--ease), content-visibility .38s allow-discrete;
+    }
+    details[open]::details-content { block-size: auto; }
+  }
+
+  /* A rolagem controla o enquadramento. Sem travar a página ou substituir o cursor. */
+  @supports (animation-timeline: view()) {
+    .hero { view-timeline-name: --intro; }
+    .slides { animation: framing 1.45s var(--ease), tracking linear both; animation-timeline: auto, --intro; animation-range: normal, exit 0% exit 100%; }
+    @keyframes tracking { to { translate: 0 12%; } }
+    .cover { animation: unveil linear both; animation-timeline: view(); animation-range: entry 0% entry 78%; }
+    @keyframes unveil {
+      from { clip-path: inset(0 2.8% 10% round 12px); }
+      to { clip-path: inset(0 round 0); }
+    }
+    .cover .still, .cover .backdrop {
+      animation: camera linear both; animation-timeline: view(); animation-range: entry 0% entry 100%;
+    }
+    @keyframes camera { from { scale: 1.105; } to { scale: 1; } }
+    .section h2 .spark { animation: spin linear both; animation-timeline: view(); animation-range: entry 0% cover 85%; }
+    @keyframes spin { from { transform: rotate(-65deg); } to { transform: rotate(85deg); } }
+    .contact { view-timeline-name: --outro; }
+    .signature { animation: sign linear both; animation-timeline: --outro; animation-range: entry 0% entry 100%; }
+    @keyframes sign { from { rotate: -160deg; scale: .75; } }
+  }
+}

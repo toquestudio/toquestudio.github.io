@@ -1,0 +1,28 @@
+@import url('fontes.css');
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body, h1, h2, h3, figure, p { margin: 0; }
+body { font: 400 18px/1.45 'Inter Tight', sans-serif; -webkit-font-smoothing: antialiased; }
+button, select, input, textarea { color: inherit; font: inherit; }
+button { border: none; background: none; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+img { display: block; width: 100%; object-fit: cover; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+[hidden] { display: none !important; }
+.studio {
+  display: flex; align-items: center; justify-content: space-between; padding-inline: 4vw;
+  background: #121212; color: white; font-size: 14px; gap: 12px; min-height: 44px;
+}
+.studio span { color: #bfbfbf; font-size: 13px; }
+.studio a { padding-block: 12px; }
+.studio a:hover { color: #ff7658; }
+footer.studio { min-height: 88px; border-top: 1px solid #555; }
+@media (max-width: 640px) {
+  .studio { font-size: 13px; }
+  .studio span { display: none; }
+  footer.studio { flex-wrap: wrap; gap: 0; padding: 16px 4vw; }
+  footer.studio span { display: block; order: 1; width: 100%; margin-top: 4px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,25 @@
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('../media/fontes/inter-tight-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900; font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('../media/fontes/instrument-serif-latin-400-italic.woff2') format('woff2');
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('../media/fontes/instrument-serif-latin-400-normal.woff2') format('woff2');
+  font-weight: 400; font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('../media/fontes/barlow-condensed-latin-900-italic.woff2') format('woff2');
+  font-weight: 900; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: Chivo;
+  src: url('../media/fontes/chivo-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900; font-display: swap;
+}

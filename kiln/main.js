@@ -47,10 +47,9 @@ document.querySelectorAll('section, footer').forEach(sec => {
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-// booking opens an email with the details filled in
+// Concept site only. Never submit the visitor's data to a fictional studio.
 document.getElementById('book').addEventListener('submit', e => {
   e.preventDefault();
-  const f = new FormData(e.target);
-  const body = `Hi Kiln 22,\n\nI'd like to book a wheel taster.\n\nName: ${f.get('name')}\nEmail: ${f.get('email')}\n`;
-  location.href = `mailto:hello@kiln22.pt?subject=${encodeURIComponent('Taster booking')}&body=${encodeURIComponent(body)}`;
+  document.getElementById('booking-status').textContent = 'Demo complete. No reservation was made or email sent.';
+  e.target.reset();
 });

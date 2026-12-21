@@ -1,227 +1,236 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mateus Silva · Vídeos, sites e apps Android</title>
-<meta name="description" content="Motion design, landing pages e apps Android em Kotlin e Jetpack Compose. Vídeos de lançamento, reels e sites feitos por uma pessoa só.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Mateus Silva · Vídeos, sites e apps Android">
-<meta property="og:description" content="Motion design, landing pages e apps Android em Kotlin e Jetpack Compose. Vídeos de lançamento, reels e sites feitos por uma pessoa só.">
-<!-- Endereço completo: o WhatsApp só mostra a prévia com https://... -->
-<meta property="og:url" content="https://toquestudio.github.io/">
-<meta property="og:image" content="https://toquestudio.github.io/media/compartilhar.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f2f1ec">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="css/site.css">
-<!-- A abertura de tela cheia roda uma vez por visita e nunca com "reduzir movimento". -->
-<script>try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('abertura')) { document.documentElement.classList.add('com-abertura'); sessionStorage.setItem('abertura', '1'); } } catch (e) {}</script>
-<script src="js/site.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toque Studio · Mateus Silva — Sites, motion design e apps Android</title>
+  <meta name="description" content="Portfólio de Mateus Silva. Explore landing pages interativas, vídeos de lançamento, reels e interfaces Android do Toque Studio.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Toque Studio · Sites, vídeos e apps Android">
+  <meta property="og:description" content="Sites, motion design e apps Android por Mateus Silva. Abra os projetos e teste as interações.">
+  <meta property="og:url" content="https://toquestudio.github.io/">
+  <meta property="og:image" content="https://toquestudio.github.io/media/toque-studio.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Toque Studio. Sites, vídeos e apps Android, com a atleta do projeto Vértice Run Club.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0c0c0c">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/portfolio.css">
+  <link rel="stylesheet" href="css/movimento.css">
+  <script src="js/site.js" defer></script>
+  <script src="js/portfolio.js" defer></script>
+  <script src="js/movimento.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-
-<div class="abertura" aria-hidden="true">
-  <div class="abertura__miolo">
-    <svg class="abertura__marca" viewBox="20 20 216 216"><path class="arco" fill="#ff5a36" d="M44 150 A106 106 0 0 1 150 44 L150 74 A76 76 0 0 0 74 150 Z"/><path class="ponto" fill="#ff5a36" d="M150 106 A44 44 0 1 1 149.99 106 Z"/></svg>
-    <div class="abertura__tc"></div>
-    <div class="abertura__regua"><i></i></div>
-    <p class="abertura__nome">Mateus Silva, Toque Studio</p>
-  </div>
-</div>
-
-<div class="wrap">
-
-<header class="top">
-  <a class="brand" href="index.html">
-    <svg viewBox="20 20 216 216" aria-hidden="true"><path fill="#ff5a36" d="M44 150 A106 106 0 0 1 150 44 L150 74 A76 76 0 0 0 74 150 Z"/><path fill="#ff5a36" d="M150 106 A44 44 0 1 1 149.99 106 Z"/></svg>
-    <span><b>Mateus Silva</b><span>Toque Studio</span></span>
-  </a>
-  <nav class="nav" aria-label="Principal">
-    <a href="#portas">Trabalhos</a>
-    <a href="#processo">Como trabalho</a>
+<header class="top wrap">
+  <a class="brand" href="index.html"><img width="38" height="38" src="favicon.svg" alt="">Toque Studio</a>
+  <nav id="menu" class="nav" aria-label="Principal">
+    <a href="#portas">Projetos</a>
     <a href="#servicos">Serviços</a>
     <a href="#sobre">Sobre</a>
-    <a class="btn btn--solid" data-wa="geral" href="mailto:toquestudio.contato@gmail.com?subject=Portf%C3%B3lio&amp;body=Oi%2C%20Mateus!%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar.">Falar no WhatsApp</a>
   </nav>
+  <a class="btn btn--line" data-wa="orcamento" aria-label="Pedir orçamento pelo WhatsApp" href="mailto:toquestudio.contato@gmail.com?subject=Or%C3%A7amento"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M3.7 17.1A9.8 9.8 0 1 1 7 20.4L2 22Z"/><path d="M8 6.7c.4-.3 1-.3 1.3.2l1.3 2.8c.3.7-.7 1.3-1 1.8.7 1.5 2 2.6 3.6 3.2.5-.5 1.1-1.7 1.8-1.4l2.7 1.3c.5.3.4 1.2.1 1.8-1.1 2.2-3.8 1.5-5.8.5a12 12 0 0 1-5.6-6.5c-.3-1.4 0-2.9 1.6-3.7Z"/></svg><span>Orçamento<span class="channel"> pelo WhatsApp</span></span> <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
 </header>
-
 <main id="conteudo">
-
-<section class="hero" aria-labelledby="oferta" data-cor="papel">
-  <h1 id="oferta"><span class="junto"><span class="pilula" style="--c: var(--video); --on: #fff; --i: 0"><span class="w" style="--i:0"><span>Vídeo</span></span></span><span class="w" style="--i:1"><span>,</span></span></span> <span class="pilula" style="--c: var(--site); --i: 1"><span class="w" style="--i:2"><span>site</span></span></span> <span class="w" style="--i:3"><span>e</span></span> <span class="junto"><span class="pilula" style="--c: var(--app); --i: 2"><span class="w" style="--i:4"><span>app</span></span> <span class="w" style="--i:5"><span>Android</span></span></span><span class="w" style="--i:6"><span>,</span></span></span> <span class="w" style="--i:7"><span>feitos</span></span> <span class="w" style="--i:8"><span>pela</span></span> <span class="w" style="--i:9"><span>mesma</span></span> <span class="w" style="--i:10"><span>pessoa.</span></span></h1>
-  <div class="hero__row">
-    <p class="lead">Sou o Mateus. Faço motion design e programo, então o que eu animo é pensado para funcionar de verdade.</p>
-    <div class="actions">
-      <a class="btn btn--solid" data-wa="geral" href="mailto:toquestudio.contato@gmail.com?subject=Portf%C3%B3lio&amp;body=Oi%2C%20Mateus!%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar.">Falar no WhatsApp</a>
-      <a class="btn" href="#portas">Ver os trabalhos</a>
+  <section class="hero" aria-label="Apresentação e projetos em destaque">
+    <div class="slides" aria-hidden="true">
+      <img class="active" fetchpriority="high" src="media/projetos/vertice-atleta.webp" srcset="media/projetos/vertice-atleta.webp 857w, media/projetos/vertice-atleta-2x.webp 1714w" sizes="(max-width: 600px) 83vw, 52vw" width="857" height="941" alt="" data-project="vertice">
+      <img loading="lazy" src="media/projetos/orla.webp" alt="" data-project="orla">
+      <img loading="lazy" src="media/projetos/sonora.webp" alt="" data-project="sonora">
+      <svg class="reflection" viewBox="0 0 857 941" focusable="false">
+        <defs>
+          <clipPath id="lens">
+            <path d="M39 382 Q70 350 150 341 Q205 334 224 353 Q222 392 205 405 L150 446 Q125 466 102 464 Q92 432 72 424 Q58 425 56 460 L42 412 Z"/>
+          </clipPath>
+          <linearGradient id="light" x1="0" x2="1" y1=".35" y2=".17">
+            <stop stop-color="#ff3800" stop-opacity="0"/>
+            <stop offset=".43" stop-color="#ff5200" stop-opacity=".55"/>
+            <stop offset=".48" stop-color="#ffe59a" stop-opacity=".9"/>
+            <stop offset=".51" stop-color="#ffa12e" stop-opacity=".66"/>
+            <stop offset="1" stop-color="#ff3400" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g clip-path="url(#lens)"><rect x="-70" y="325" width="82" height="155" fill="url(#light)"/></g>
+      </svg>
     </div>
-  </div>
-</section>
-
-<div class="faixa" aria-hidden="true" data-cor="papel">
-  <div class="faixa__linha"><span>Motion design</span><i></i><span>Sites</span><i></i><span>Apps Android</span><i></i><span>After Effects</span><i></i><span>Blender</span><i></i><span>Motion design</span><i></i><span>Sites</span><i></i><span>Apps Android</span><i></i></div>
-  <div class="faixa__linha faixa__linha--vazada"><span>Kotlin</span><i></i><span>Jetpack Compose</span><i></i><span>HTML, CSS e JavaScript</span><i></i><span>Trilha e som</span><i></i><span>Kotlin</span><i></i><span>Jetpack Compose</span><i></i></div>
-</div>
-
-<section id="portas" aria-label="O que eu faço">
-
-  <div class="door" data-cor="video">
-    <h2 class="door__nome">Vídeo</h2>
-    <div class="door__text">
-      <p>Vídeos de lançamento e reels para redes sociais.</p>
-    </div>
-    <div class="door__media reels">
-      <figure>
-        <div class="loop loop--916" style="view-transition-name: blackpet">
-          <video id="v-blackpet" data-auto muted loop playsinline preload="none" width="720" height="1280" poster="media/loops/blackpet-poster.webp" aria-label="Trecho do reel do Black Pet">
-            <source src="media/loops/blackpet-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
-            <source src="media/loops/blackpet-h264.mp4" type="video/mp4">
-          </video>
-          <button class="pause" type="button" data-alterna="v-blackpet" data-nome="o reel do Black Pet"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
+    <div class="wrap hero-inner">
+      <div class="intro">
+        <h1>Sites, vídeos e<br><em>apps Android<span>.</span></em></h1>
+        <p>Sou o Mateus Silva. Crio o vídeo do seu anúncio e a página que abre depois do clique.</p>
+        <a class="btn btn--hot" href="#portas">Ver projetos <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+      </div>
+      <div class="slider">
+        <div class="index" aria-hidden="true"><span>01</span><i></i>03</div>
+        <div class="current" aria-live="polite" aria-atomic="true">
+          <a href="vertice/index.html#treinos">
+            <img src="media/previas/vertice-mini.webp" width="112" height="72" alt="">
+            <span>Vértice Run Club</span>
+            <small>Testar o passe <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></small>
+          </a>
         </div>
-        <figcaption>Black Pet, pet shop</figcaption>
-      </figure>
-      <figure>
-        <div class="loop loop--916" style="view-transition-name: brasa">
-          <video id="v-brasa" data-auto muted loop playsinline preload="none" width="720" height="1280" poster="media/loops/brasa-poster.webp" aria-label="Trecho do reel da Brasa">
-            <source src="media/loops/brasa-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
-            <source src="media/loops/brasa-h264.mp4" type="video/mp4">
-          </video>
-          <button class="pause" type="button" data-alterna="v-brasa" data-nome="o reel da Brasa"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
+        <div class="arrows">
+          <button aria-label="Projeto anterior"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
+          <button aria-label="Próximo projeto"><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button>
         </div>
-        <figcaption>Brasa, hamburgueria</figcaption>
-      </figure>
-      <figure>
-        <div class="loop loop--916" style="view-transition-name: setima">
-          <video id="v-setima" data-auto muted loop playsinline preload="none" width="720" height="1280" poster="media/loops/setima-poster.webp" aria-label="Trecho do reel da Sétima">
-            <source src="media/loops/setima-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
-            <source src="media/loops/setima-h264.mp4" type="video/mp4">
-          </video>
-          <button class="pause" type="button" data-alterna="v-setima" data-nome="o reel da Sétima"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
-        </div>
-        <figcaption>Sétima, loja de roupa</figcaption>
-      </figure>
-    </div>
-  </div>
-
-  <div class="door" data-cor="site">
-    <h2 class="door__nome">Sites</h2>
-    <div class="door__text">
-      <p>Landing pages com design próprio, programadas à mão e leves no celular.</p>
-      <div class="links">
-        <a href="kiln/index.html">Abrir a Kiln 22 ao vivo</a>
       </div>
     </div>
-    <figure class="door__media" data-case="kiln/index.html" data-cursor="Abrir o site">
-      <div class="loop loop--21" style="view-transition-name: kiln">
-        <video id="v-kiln" data-auto muted loop playsinline preload="none" width="1280" height="720" poster="media/loops/kiln-poster.webp" aria-label="Trecho do vídeo da Kiln 22: escolher o esmalte muda a cor da seção">
-          <source src="media/loops/kiln-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
-          <source src="media/loops/kiln-h264.mp4" type="video/mp4">
-        </video>
-        <button class="pause" type="button" data-alterna="v-kiln" data-nome="o vídeo da Kiln 22"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
-      </div>
-      <figcaption>Kiln 22, landing page de um ateliê de cerâmica. Projeto autoral.</figcaption>
-    </figure>
-  </div>
-
-  <div class="door" data-cor="app">
-    <h2 class="door__nome">Apps Android</h2>
-    <div class="door__text">
-      <p>Apps nativos em Kotlin e Jetpack Compose. Um ano de experiência profissional num time de cinco desenvolvedores.</p>
-      <div class="links">
-        <a href="casos/android.html">Um ano de Android numa empresa</a>
+  </section>
+  <section class="wrap section projects" id="portas" aria-labelledby="t-portas">
+    <div class="projects-head">
+      <h2 id="t-portas"><svg class="spark" viewBox="0 0 40 40" aria-hidden="true"><path stroke="currentColor" stroke-width="5" d="M20 0v40M0 20h40M5.86 5.86l28.28 28.28M5.86 34.14 34.14 5.86"/></svg> Projetos selecionados</h2>
+      <div class="filters" role="group" aria-label="Filtrar projetos" hidden>
+        <button data-filter="todos" aria-pressed="true">Todos</button>
+        <button data-filter="sites" aria-pressed="false">Sites</button>
+        <button data-filter="motion" aria-pressed="false">Vídeos</button>
+        <button data-filter="apps" aria-pressed="false">Apps</button>
       </div>
     </div>
-    <figure class="door__media">
-      <div class="loop loop--rega" style="view-transition-name: rega">
-        <div class="crop">
-          <video id="v-rega" data-auto muted loop playsinline preload="none" width="1280" height="720" poster="media/loops/rega-poster.webp" aria-label="Trecho do vídeo do Rega: a tela inicial com as plantas que precisam de água">
-            <source src="media/loops/rega-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
-            <source src="media/loops/rega-h264.mp4" type="video/mp4">
-          </video>
-        </div>
-        <button class="pause" type="button" data-alterna="v-rega" data-nome="o vídeo do Rega"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
-      </div>
-      <figcaption>Rega, estudo de interface para lembrar de regar as plantas.</figcaption>
-    </figure>
-    <p class="small door__nota">Todos os projetos desta página são autorais, com marcas fictícias.</p>
-  </div>
-</section>
-
-<section class="section" id="processo" aria-labelledby="t-processo" data-cor="tinta">
-  <div class="section__head"><h2 id="t-processo">Como eu trabalho</h2></div>
-  <ol class="steps">
-    <li><h3>Você manda o material.</h3><p>Logo, telas, textos, referências, o que tiver.</p></li>
-    <li><h3>Eu proponho o roteiro ou a estrutura.</h3><p>No vídeo, cena por cena, com o tempo de cada uma. No site, as seções na ordem.</p></li>
-    <li><h3>Você aprova, e só então eu produzo.</h3></li>
-    <li><h3>Entrego com revisão incluída.</h3><p>O prazo fica combinado antes de começar.</p></li>
-  </ol>
-</section>
-
-<section class="section" id="servicos" aria-labelledby="t-servicos" data-cor="papel">
-  <div class="section__head">
-    <h2 id="t-servicos">Serviços</h2>
-    <p class="muted">Tudo com 1 proposta e 1 revisão incluídas.</p>
-  </div>
-  <div class="service" style="--c: var(--video); --on: #fff" data-capa="media/loops/kiln-poster.webp" data-previa="media/loops/kiln-h264.mp4" data-forma="21">
-    <h3><span>Vídeo de lançamento</span></h3>
-    <p>Para app, SaaS ou produto. Roteiro de cenas para aprovar, telas animadas, texto, trilha e efeitos. MP4 1080p em 16:9 ou 9:16.</p>
-    <div class="service__meta"><span>A partir de 3 dias</span><span>Preço sob consulta</span><a data-wa="video" href="mailto:toquestudio.contato@gmail.com?subject=V%C3%ADdeo&amp;body=Oi%2C%20Mateus!%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar%20sobre%20um%20v%C3%ADdeo.">Pedir orçamento</a></div>
-  </div>
-  <div class="service" style="--c: var(--video); --on: #fff" data-capa="media/loops/blackpet-poster.webp" data-previa="media/loops/blackpet-h264.mp4" data-forma="916">
-    <h3><span>Reel para negócio local</span></h3>
-    <p>15 a 20 segundos, vertical, oferta no primeiro segundo, texto animado e trilha.</p>
-    <div class="service__meta"><span>A partir de 3 dias</span><span>Preço sob consulta</span><a data-wa="video" href="mailto:toquestudio.contato@gmail.com?subject=V%C3%ADdeo&amp;body=Oi%2C%20Mateus!%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar%20sobre%20um%20v%C3%ADdeo.">Pedir orçamento</a></div>
-  </div>
-  <div class="service" style="--c: var(--site)" data-capa="media/previas/kiln-site.webp" data-forma="1610">
-    <h3><span>Landing page</span></h3>
-    <p>Design e código de uma página responsiva, pensada primeiro para o celular.</p>
-    <div class="service__meta"><span>A partir de 5 dias</span><span>Preço sob consulta</span><a data-wa="site" href="mailto:toquestudio.contato@gmail.com?subject=Site&amp;body=Oi%2C%20Mateus!%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar%20sobre%20um%20site.">Pedir orçamento</a></div>
-  </div>
-  <div class="service" style="--c: var(--app)" data-capa="media/loops/rega-poster.webp" data-previa="media/loops/rega-h264.mp4" data-forma="45">
-    <h3><span>App Android</span></h3>
-    <p>Telas em Kotlin e Jetpack Compose com Material 3, a partir do seu layout ou desenhadas do zero.</p>
-    <div class="service__meta"><span>A partir de 5 dias</span><span>Preço sob consulta</span><a data-wa="app" href="mailto:toquestudio.contato@gmail.com?subject=App%20Android&amp;body=Oi%2C%20Mateus!%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar%20sobre%20um%20app%20Android.">Pedir orçamento</a></div>
-  </div>
-</section>
-
-<section class="section about" id="sobre" aria-labelledby="t-sobre" data-cor="papel">
-  <h2 id="t-sobre">Sobre</h2>
-  <div class="prose">
-    <p>Sou o Mateus Silva, do Toque Studio. Sou desenvolvedor Android e motion designer, e também faço sites. Trabalho com Android numa empresa desde 2025 e estudo Desenvolvimento de Aplicativos Móveis.</p>
-    <p>No Toque Studio faço vídeos, sites e apps para pequenas empresas e produtos digitais. Pego poucos projetos por vez, com o prazo combinado antes de começar.</p>
-    <p class="muted">Brasil</p>
-    <!-- Links: GitHub, LinkedIn, Behance e YouTube entram aqui quando os endereços estiverem definidos. -->
-  </div>
-</section>
-
-<section class="section contact" id="contato" aria-labelledby="t-contato" data-revela data-cor="tinta">
-  <svg class="contact__marca" viewBox="20 20 216 216" aria-hidden="true"><path class="arco" fill="#ff5a36" d="M44 150 A106 106 0 0 1 150 44 L150 74 A76 76 0 0 0 74 150 Z"/><path class="ponto" fill="#ff5a36" d="M150 106 A44 44 0 1 1 149.99 106 Z"/></svg>
-  <h2 id="t-contato"><span class="w" style="--i:0"><span>Vamos</span></span> <span class="w" style="--i:1"><span>fazer</span></span> <span class="w" style="--i:2"><span>o</span></span> <span class="w" style="--i:3"><span>seu?</span></span></h2>
-  <p class="lead">Me conte o que você precisa. Eu respondo com uma proposta e o prazo.</p>
-  <div class="actions">
-    <a class="btn btn--solid" style="--i:0" data-wa="video" href="mailto:toquestudio.contato@gmail.com?subject=V%C3%ADdeo&amp;body=Oi%2C%20Mateus!%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar%20sobre%20um%20v%C3%ADdeo.">Quero um vídeo</a>
-    <a class="btn btn--solid" style="--i:1" data-wa="site" href="mailto:toquestudio.contato@gmail.com?subject=Site&amp;body=Oi%2C%20Mateus!%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar%20sobre%20um%20site.">Quero um site</a>
-    <a class="btn btn--solid" style="--i:2" data-wa="app" href="mailto:toquestudio.contato@gmail.com?subject=App%20Android&amp;body=Oi%2C%20Mateus!%20Vi%20seu%20portf%C3%B3lio%20e%20queria%20conversar%20sobre%20um%20app%20Android.">Quero um app Android</a>
-  </div>
-  <p>Ou por e-mail: <a href="mailto:toquestudio.contato@gmail.com">toquestudio.contato@gmail.com</a></p>
-</section>
-
+    <span class="sr" role="status" id="results"></span>
+    <div class="grid">
+      <article class="project" id="card-orla" data-category="sites">
+        <a class="project-link" href="orla/index.html" aria-label="Abrir site de Orla Arquitetura">
+          <span class="cover orla" aria-hidden="true">
+            <img class="still" src="media/previas/orla.webp" alt="">
+            <img class="other-house" src="media/previas/orla-mar.webp" alt="">
+          </span>
+          <span class="caption"><strong>Orla Arquitetura</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+        </a>
+        <p class="kind">Site de arquitetura · Projeto autoral</p>
+        <p>Escolha uma casa e monte um resumo da sua obra.</p>
+        <a class="demo" href="orla/index.html#brief">Montar um resumo <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      </article>
+      <article class="project" id="card-sonora" data-category="sites">
+        <a class="project-link" href="sonora/index.html" aria-label="Abrir site de Sonora S1">
+          <span class="cover sonora" aria-hidden="true">
+            <img class="still" loading="lazy" src="media/previas/sonora.webp" alt=""><span class="equalizer"></span>
+          </span>
+          <span class="caption"><strong>Sonora S1</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+        </a>
+        <p class="kind">Página de produto · Projeto autoral</p>
+        <p>Ouça a mesma faixa com três perfis de som.</p>
+        <a class="demo" href="sonora/index.html#som">Comparar o som <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      </article>
+      <article class="project" id="card-vertice" data-category="sites">
+        <a class="project-link" href="vertice/index.html" aria-label="Abrir site de Vértice Run Club">
+          <span class="cover vertice" aria-hidden="true">
+            <img class="still" loading="lazy" src="media/previas/vertice.webp" alt="">
+            <span class="ticket"><b>VÉRTICE</b><strong>5 KM</strong><span>Quinta · 19h<br>Parque Villa-Lobos</span><i></i></span>
+          </span>
+          <span class="caption"><strong>Vértice Run Club</strong><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+        </a>
+        <p class="kind">Site de clube de corrida · Projeto autoral</p>
+        <p>Escolha uma distância e gere um passe com seu nome.</p>
+        <a class="demo" href="vertice/index.html#treinos">Testar o passe <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      </article>
+      <article class="project has-video" id="card-rega" data-category="apps">
+        <button class="project-link" data-preview="rega" aria-haspopup="dialog">
+          <span class="cover rega" aria-hidden="true">
+            <img class="backdrop" loading="lazy" src="media/projetos/rega.webp" alt="">
+            <span class="rega-logo"><svg viewBox="0 0 60 60"><path d="M29 54C5 56 1 39 2 24c16 0 28 9 27 30ZM31 41C29 17 39 5 58 5c1 23-10 34-27 36Z"/></svg>Rega</span>
+            <span class="phone"><video muted playsinline preload="none" tabindex="-1" poster="media/loops/rega-poster.webp" data-clip="rega"></video></span>
+          </span>
+          <span class="caption"><strong>Rega</strong><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg></span>
+        </button>
+        <p class="kind">Interface Android · Projeto autoral</p>
+        <p>Veja como registrar a rega de três plantas em um toque.</p>
+        <span class="demo" aria-hidden="true">Ver animação <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg></span>
+      </article>
+      <article class="project" id="card-kiln" data-category="sites motion">
+        <button class="project-link" data-preview="kiln" aria-haspopup="dialog">
+          <span class="cover kiln" aria-hidden="true">
+            <img class="backdrop" loading="lazy" src="media/projetos/kiln.webp" alt=""><span class="kiln-logo">KILN 22</span>
+            <video muted playsinline preload="none" tabindex="-1" data-clip="kiln" poster="media/loops/kiln-poster.webp"></video>
+          </span>
+          <span class="caption"><strong>Kiln 22</strong><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg></span>
+        </button>
+        <p class="kind">Site e vídeo de lançamento · Projeto autoral</p>
+        <p>Mude o esmalte da tigela e veja o ateliê ganhar outra cor.</p>
+        <a class="demo" href="kiln/index.html#glazes">Trocar o esmalte <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      </article>
+      <article class="project has-video" id="card-fio" data-category="motion">
+        <button class="project-link" data-preview="fio" aria-haspopup="dialog">
+          <span class="cover fio" aria-hidden="true">
+            <video muted playsinline preload="none" tabindex="-1" poster="media/loops/fio-navalha-poster.webp" data-clip="fio-navalha"></video>
+            <video muted playsinline preload="none" tabindex="-1" poster="media/loops/fio-barba-poster.webp" data-clip="fio-barba"></video>
+            <video muted playsinline preload="none" tabindex="-1" poster="media/loops/fio-olhar-poster.webp" data-clip="fio-olhar"></video>
+          </span>
+          <span class="caption"><strong>Fio Barbearia</strong><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg></span>
+        </button>
+        <p class="kind">Reel para barbearia · Projeto autoral</p>
+        <p>Uma linha de luz corta as palavras como o fio da navalha.</p>
+        <span class="demo" aria-hidden="true">Assistir com som <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg></span>
+      </article>
+    </div>
+    <p class="note">As marcas desta seleção são fictícias.</p>
+  </section>
+  <section class="wrap section split" id="servicos">
+    <div>
+      <h2><svg class="spark" viewBox="0 0 40 40" aria-hidden="true"><path stroke="currentColor" stroke-width="5" d="M20 0v40M0 20h40M5.86 5.86l28.28 28.28M5.86 34.14 34.14 5.86"/></svg> Serviços</h2>
+      <p class="note">Preço sob consulta.<br>Uma proposta e uma revisão incluídas.</p>
+    </div>
+    <div class="services">
+      <details>
+        <summary>Landing page<span>A partir de 5 dias</span></summary>
+        <div class="scope"><p>Design e programação de uma página responsiva para apresentar seu produto, divulgar um evento ou receber pedidos pelo WhatsApp.</p><a class="btn btn--line" data-wa="site" href="mailto:toquestudio.contato@gmail.com?subject=Pedir%20or%C3%A7amento">Pedir orçamento <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+      </details>
+      <details>
+        <summary>Vídeo de lançamento<span>A partir de 3 dias</span></summary>
+        <div class="scope"><p>Roteiro, telas animadas, trilha e efeitos para apresentar um app, serviço ou produto. Entrega em MP4, em 1080p, vertical ou horizontal.</p><a class="btn btn--line" data-wa="video" href="mailto:toquestudio.contato@gmail.com?subject=Pedir%20or%C3%A7amento">Pedir orçamento <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+      </details>
+      <details>
+        <summary>Reel para negócio local<span>A partir de 3 dias</span></summary>
+        <div class="scope"><p>Vídeo vertical de 15 a 20 segundos para redes sociais, com a oferta no primeiro segundo, texto animado e trilha.</p><a class="btn btn--line" data-wa="reel" href="mailto:toquestudio.contato@gmail.com?subject=Pedir%20or%C3%A7amento">Pedir orçamento <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+      </details>
+      <details>
+        <summary>App Android<span>A partir de 5 dias</span></summary>
+        <div class="scope"><p>Telas nativas em Kotlin e Jetpack Compose com Material 3. Posso partir do seu layout ou desenhar as telas do zero.</p><a class="btn btn--line" data-wa="app" href="mailto:toquestudio.contato@gmail.com?subject=Pedir%20or%C3%A7amento">Pedir orçamento <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+      </details>
+    </div>
+  </section>
+  <section class="wrap section split" id="sobre">
+    <h2><svg class="spark" viewBox="0 0 40 40" aria-hidden="true"><path stroke="currentColor" stroke-width="5" d="M20 0v40M0 20h40M5.86 5.86l28.28 28.28M5.86 34.14 34.14 5.86"/></svg> Sobre</h2>
+    <div class="bio">
+      <h3>Sou Mateus Silva, do <em>Toque Studio.</em></h3>
+      <p>Animo interfaces e escrevo o código que faz essas telas funcionarem. No projeto Sonora, por exemplo, o movimento das barras acompanha o áudio que toca no navegador.</p>
+      <p>Desde 2025 faço parte de uma equipe de cinco desenvolvedores numa empresa de tecnologia. Também estudo Desenvolvimento de Aplicativos Móveis.</p>
+      <a class="inline" href="casos/android.html">Minha experiência com Android <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <details id="processo">
+        <summary>Como eu trabalho</summary>
+        <ol>
+          <li>Você me conta o objetivo e envia o material que já tem.</li>
+          <li>Combinamos o prazo e eu preparo o roteiro do vídeo ou a estrutura das telas.</li>
+          <li>Com sua aprovação, começo a produzir. Antes da entrega final, você pode pedir uma rodada de ajustes.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+  <section class="wrap section contact" id="contato">
+    <img class="signature" src="favicon.svg" alt="" width="180" height="180">
+    <h2>Vamos <em>conversar<span>?</span></em></h2>
+    <div><a class="btn btn--hot" data-wa="geral" href="mailto:toquestudio.contato@gmail.com?subject=Falar%20no%20WhatsApp">Falar no WhatsApp <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="inline" href="mailto:toquestudio.contato@gmail.com">toquestudio.contato@gmail.com <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+  </section>
 </main>
-
-<footer class="foot">
-  <span>Mateus Silva · Toque Studio · Brasil</span>
-  <nav aria-label="Rodapé"><a href="kiln/index.html">Kiln 22 ao vivo</a><a href="creditos.html">Créditos</a></nav>
+<footer class="wrap foot">
+  <a class="brand" href="index.html"><img width="38" height="38" src="favicon.svg" alt="">Toque Studio</a>
+  <span>Mateus Silva · Brasil</span>
+  <a href="creditos.html">Créditos</a>
+  <a href="#conteudo" class="inline">Voltar ao topo <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
 </footer>
-
-</div>
+<dialog id="preview" aria-labelledby="preview-title">
+  <div class="preview-head">
+    <h2 id="preview-title"></h2>
+    <form method="dialog"><button aria-label="Fechar prévia"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></form>
+  </div>
+  <div class="preview-body"></div>
+  <div class="preview-footer">
+    <p></p><a class="inline" href="kiln/index.html">Abrir site da Kiln 22 <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="inline" href="casos/android.html">Experiência com Android <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+  </div>
+</dialog>
+<noscript><p class="wrap">Para abrir os vídeos e filtrar por tipo, ative o JavaScript.</p></noscript>
 </body>
 </html>

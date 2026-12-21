@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vértice Run Club · Toque Studio</title>
+  <meta name="description" content="Clube de corrida de rua. Escolha o treino e monte um passe de demonstração.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/projeto.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../js/site.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+<aside class="studio" aria-label="Demonstração do Toque Studio">
+  <a href="../index.html#portas">← Portfólio</a>
+  <span>Projeto autoral · Marca fictícia</span>
+  <a data-wa="site" data-modelo="Vértice Run Club" href="mailto:toquestudio.contato@gmail.com?subject=V%C3%A9rtice%20Run%20Club">Quero um site assim ↗</a>
+</aside>
+<main>
+  <section class="race">
+    <nav><a class="logo" href="#clube">VÉRTICE <small>RUN CLUB</small></a><a href="#treinos">Agenda de treinos ↓</a></nav>
+    <div>
+      <p class="meta">São Paulo <i></i> Corrida de rua</p>
+      <h1>O asfalto<br>é nosso<span>.</span></h1>
+      <a class="cta" href="#treinos">Escolher treino <span>↘</span></a>
+    </div>
+  </section>
+  <div class="strip" aria-hidden="true"><div><span>Vértice Run Club</span>✳<span>São Paulo</span>✳<span>Vértice Run Club</span>✳<span>São Paulo</span>✳<span>Vértice Run Club</span>✳<span>São Paulo</span></div></div>
+  <section id="clube">
+    <img src="../media/projetos/vertice-atleta.webp" srcset="../media/projetos/vertice-atleta.webp 857w, ../media/projetos/vertice-atleta-2x.webp 1714w" sizes="(max-width: 700px) 100vw, 60vw" width="857" height="941" loading="lazy" alt="Corredora de óculos em um sprint">
+    <div>
+      <h2>Seu ritmo.<br>Nosso corre.</h2>
+      <p>De primeira viagem ou de olho nos 10 km? A gente se encontra três vezes por semana em São Paulo. Cada treino tem um ponto de partida, um ritmo e alguém pra fechar o percurso com você.</p>
+    </div>
+  </section>
+  <section id="treinos">
+    <p class="meta">Agenda semanal <i></i> Treinos abertos</p>
+    <h2>Qual é a sua?</h2>
+    <div class="options">
+      <button><strong>3 km</strong><span>Começo leve<small>Caminhada e trote</small></span><span>Terça · 07h<small>Parque Ibirapuera</small></span><b>↗</b></button>
+      <button><strong>5 km</strong><span>Depois do trabalho<small>Corrida contínua</small></span><span>Quinta · 19h<small>Parque Villa-Lobos</small></span><b>↗</b></button>
+      <button><strong>10 km</strong><span>Longão de sábado<small>Ritmo progressivo</small></span><span>Sábado · 06h<small>Praça do Ciclista</small></span><b>↗</b></button>
+    </div>
+    <p class="note">Escolha uma distância para montar seu passe. Este clube é fictício e os encontros são ilustrativos.</p>
+  </section>
+</main>
+<dialog aria-labelledby="pass-title">
+  <form method="dialog"><button class="close" aria-label="Fechar">×</button></form>
+  <div class="ticket">
+    <p class="meta">Vértice <i></i> Run Club</p>
+    <h2 id="pass-title"></h2>
+    <p class="location"></p>
+    <strong class="runner" aria-live="polite"></strong>
+    <p class="example">Demonstração · Sem validade</p>
+  </div>
+  <form id="build">
+    <label for="name">Nome no passe</label>
+    <input id="name" required maxlength="20" placeholder="Seu primeiro nome" autocomplete="off">
+    <button class="cta">Gerar passe <span>↗</span></button>
+  </form>
+  <button class="edit" hidden>Editar nome</button>
+  <p class="note">Simulação local. Nenhum dado será enviado.</p>
+</dialog>
+<footer class="studio">
+  <a href="../index.html#portas">← Toque Studio</a>
+  <span>Projeto autoral · Marca fictícia</span>
+  <a href="../orla/index.html">Próximo <b>·</b> Orla →</a>
+</footer>
+</body>
+</html>
